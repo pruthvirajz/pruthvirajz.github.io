@@ -179,7 +179,7 @@
     <p class="tagline">I use socio-technical design and legal-policy tools to build accountable institutional frameworks that make AI go well.</p>
     <h2>About</h2>
 
-    <p>I am a trained lawyer working on AI governance. My current research asks three questions. How can embedded evaluator arrangements be made genuinely independent? What role do AI constitutions and model specs play in shaping AI safety? And how does AI governance shift after capability jumps, incidents and insider warnings? I am working with Arcadia Impact as part of its expert panel on the government capabilities needed to respond to AI loss-of-control crises.</p>
+    <p>I am a trained lawyer working on AI governance. My current research asks three questions. How can embedded evaluator arrangements be made genuinely independent? What role do AI constitutions and model specs play in shaping AI safety? And how does AI governance shift after capability jumps, incidents and insider warnings? I am facilitating BlueDot Impact&rsquo;s Frontier AI Governance Course and working with Arcadia Impact as part of its expert panel on the government capabilities needed to respond to AI loss-of-control crises.</p>
 
     <p>Previously, I served as Judicial Clerk to the Chief Justice at the Supreme Court of India, contributing to high-level decision-making through research support. I worked on 30 Supreme Court judgments and prepared over 500 bench memoranda. I was part of the team designing a pre-arrest legal aid scheme that prevented unwanted arrests of 7,466 suspects, alongside curating a new policy analysis taxonomy for case pendency. I helped convene, and prepared the Indian delegation&rsquo;s presentations for, the Indo-German Judicial Dialogue, the Indo-British Judicial Forum, the meetings of Chief Justices of the SCO and BRICS member states, and the first Regional Conference on Access to Legal Aid in the Global South. I also selected and mentored more than 60 judicial interns, eight of whom went on to become Supreme Court clerks themselves.</p>
 
@@ -334,6 +334,10 @@
     <h2>Positions Held</h2>
     <ul class="rows">
       <li><span class="main">
+        <span class="role">Facilitator, Frontier AI Governance Course</span>
+        <span class="org">BlueDot Impact</span>
+      </span></li>
+      <li><span class="main">
         <span class="role">Law Officer</span>
         <span class="org">Cambridge University AI Research Society</span>
         <span class="note">Curated technical research events, including hosting Harvey AI.</span>
@@ -401,12 +405,23 @@
 </main>
 
 <script>
-  document.getElementById("theme-toggle").addEventListener("click",function(){
+  (function(){
     var root=document.documentElement;
-    var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
-    root.setAttribute("data-theme",next);
-    try{localStorage.setItem("theme",next)}catch(e){}
-  });
+    var mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+    function systemTheme(){return mq&&mq.matches?"dark":"light"}
+    function saved(){try{return localStorage.getItem("theme")}catch(e){return null}}
+    // Follow the device's light/dark setting live, unless the visitor has picked one with the button
+    if(mq){
+      var onChange=function(){if(!saved())root.setAttribute("data-theme",systemTheme())};
+      if(mq.addEventListener){mq.addEventListener("change",onChange)}else if(mq.addListener){mq.addListener(onChange)}
+    }
+    document.getElementById("theme-toggle").addEventListener("click",function(){
+      var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+      root.setAttribute("data-theme",next);
+      // Switching back to the device's setting clears the override, so the site follows the device again
+      try{if(next===systemTheme()){localStorage.removeItem("theme")}else{localStorage.setItem("theme",next)}}catch(e){}
+    });
+  })();
 </script>
 
 <script data-goatcounter="https://pruthvirajz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
